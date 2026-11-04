@@ -29,24 +29,48 @@ extension BitFieldDescription {
   func storageType() -> TypeSyntax {
     "Swift::UInt\(raw: self.bitWidth)"
   }
+
+  func clampedRange(_ bitRange: BitRange) -> ClosedRange<Int> {
+    bitRange.canonicalizedClosedRange.clamped(to: 0...(self.bitWidth - 1))
+  }
+
+  /// The number of bits in the field.
+  ///
+  /// This is the sum of the widths of the ranges in the expansion, so it is
+  /// equal to the `bitWidth` of the bit field type at runtime.
+  var fieldBitWidth: Int {
+    var fieldBitWidth = 0
+    for bitRange in self.bitRanges {
+      fieldBitWidth += self.clampedRange(bitRange).count
+    }
+    return fieldBitWidth
+  }
+
+  /// The type of the field in the `Read` and `Write` views.
+  ///
+  /// This is the `as:` type of the macro. If the macro has no `as:` argument,
+  /// it is a `BitVector` of the width of the field.
+  var projection: ExprSyntax {
+    if let projectedType = self.projectedType {
+      return projectedType.trimmed
+    }
+    return "BitVector<\(raw: self.fieldBitWidth)>"
+  }
 }
 
 extension BitFieldDescription {
   func declarations() -> [DeclSyntax] {
     precondition(!self.bitRanges.isEmpty)
-    let projection =
-      self.projectedType.map { "\($0.trimmed)" } ?? "Swift::Never"
-    let storageBits = 0...(self.bitWidth - 1)
     let bitRanges = self.bitRanges.reversed().reduce("_MMIOBitFieldRangeEnd") {
       // Clamp to the storage width; a partial range has an open bound.
-      let range = Range($1.canonicalizedClosedRange.clamped(to: storageBits))
+      let range = Range(self.clampedRange($1))
       let (lowerBound, upperBound) = (range.lowerBound, range.upperBound)
       return "_MMIOBitFieldRange<\(lowerBound), \(upperBound), \($0)>"
     }
     return [
       """
       \(self.accessLevel)typealias \(self.fieldType) = _MMIOBitField<Self, \
-      \(self.storageType()), \(raw: projection), \(raw: bitRanges)>
+      \(self.storageType()), \(self.projection), \(raw: bitRanges)>
       """
     ]
   }
@@ -68,17 +92,11 @@ extension BitFieldDescription {
   }
 
   func readWriteVariableDeclaration() -> DeclSyntax? {
-    guard
-      self.type.isReadable,
-      self.type.isWriteable,
-      let projectedType = self.projectedType
-    else {
-      return nil
-    }
+    guard self.type.isReadable, self.type.isWriteable else { return nil }
 
     return """
       @export(implementation) @inline(__always)
-      \(self.accessLevel)var \(self.fieldName): \(projectedType) {
+      \(self.accessLevel)var \(self.fieldName): \(self.projection) {
         @export(implementation) @inline(__always) get {
           \(self.fieldType).extract(from: self.storage)
         }
@@ -90,16 +108,11 @@ extension BitFieldDescription {
   }
 
   func readVariableDeclaration() -> DeclSyntax? {
-    guard
-      self.type.isReadable,
-      let projectedType = self.projectedType
-    else {
-      return nil
-    }
+    guard self.type.isReadable else { return nil }
 
     return """
       @export(implementation) @inline(__always)
-      \(self.accessLevel)var \(self.fieldName): \(projectedType) {
+      \(self.accessLevel)var \(self.fieldName): \(self.projection) {
         @export(implementation) @inline(__always) get {
           \(self.fieldType).extract(from: self.storage)
         }
@@ -108,19 +121,14 @@ extension BitFieldDescription {
   }
 
   func writeVariableDeclaration() -> DeclSyntax? {
-    guard
-      self.type.isWriteable,
-      let projectedType = self.projectedType
-    else {
-      return nil
-    }
+    guard self.type.isWriteable else { return nil }
 
     // FIXME: improve warning message
     // blocked-by: rdar://116130327 (Customizable deprecation messages)
 
     return """
       @export(implementation) @inline(__always)
-      \(self.accessLevel)var \(self.fieldName): \(projectedType) {
+      \(self.accessLevel)var \(self.fieldName): \(self.projection) {
         @available(*, deprecated, message: "API misuse; read from write view returns the value to be written, not the value initially read.")
         @export(implementation) @inline(__always) get {
           \(self.fieldType).extract(from: self.storage)

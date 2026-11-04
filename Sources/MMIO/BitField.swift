@@ -36,11 +36,11 @@ public protocol BitField {
   /// representing the raw storage of the register (e.g., `UInt32`).
   associatedtype Storage: FixedWidthInteger & UnsignedInteger
 
-  /// The type this bit field projects to, if a type projection is specified.
+  /// The type this bit field projects to.
   ///
-  /// If no projection (e.g., `as: SomeType.self` in a bit field macro) is used,
-  /// this defaults to `Never`. Otherwise, it's a custom type that must conform
-  /// to ``BitFieldProjectable``.
+  /// This is the type given by the `as:` argument of the bit field macro, for
+  /// example `as: Bool.self`. If the macro has no `as:` argument, this is a
+  /// ``BitVector`` of the width of the field.
   associatedtype Projection: BitFieldProjectable
 
   /// The total width of this logical bit field, in bits.

@@ -31,6 +31,9 @@ This changelog's format is based on
 
 ### Changes
 
+- Projects bit fields without an `as:` argument as a `BitVector` of the
+  width of the field. These fields are now available in the `Read` and
+  `Write` views, e.g. `value.count = 2` in place of `value.raw.count = 2`.
 - Updates to Swift 6.4 as minimum required version.
 - Raises minimum deployment targets to macOS 26, iOS 26, tvOS 26, watchOS 26,
   Mac Catalyst 26, and visionOS 26, the oldest versions that support integer

@@ -18,6 +18,35 @@
 /// an unsigned value. Use ``Swift/FixedWidthInteger/init(signExtending:)`` to
 /// read the bits as a signed value.
 ///
+/// ## Bit fields
+///
+/// `BitVector` is the default projection of a bit field. A field without an
+/// `as:` argument has the type `BitVector<n>` in the `Read` and `Write` views
+/// of its register, where `n` is the width of the field:
+///
+/// ```swift
+/// @Register(bitWidth: 32)
+/// struct Control {
+///   @ReadWrite(bits: 0, as: Bool.self)
+///   var enable: ENABLE
+///
+///   @ReadWrite(bits: 1..<4)
+///   var prescaler: PRESCALER   // BitVector<3>
+///
+///   @ReadWrite(bits: 4..<8)
+///   var trim: TRIM             // BitVector<4>
+/// }
+///
+/// control.modify { value in
+///   value.prescaler = 0b101
+///   value.trim = -2            // 0b1110
+/// }
+///
+/// let value = control.read()
+/// let divisor = 1 << Int(zeroExtending: value.prescaler)   // 32
+/// let trim = Int(signExtending: value.trim)                // -2
+/// ```
+///
 /// ## Conversions
 ///
 /// Conversions follow two rules:

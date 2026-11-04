@@ -97,9 +97,11 @@ public macro Register(bitWidth: Int) =
 ///     1, 2, and 3) or bit indices (e.g., `5` for bit 5). A bit index is equal
 ///     to a single-bit range, so `5` is equal to `5..<6`. Use `...` if the
 ///     field spans the entire register. See ``MMIO/BitRangeExpression``.
-///   - as: An optional type conforming to ``BitFieldProjectable`` For example,
-///     can use `Bool`.self for single-bit flags, or a custom enumeration for
-///     multi-bit fields representing specific states.
+///   - as: An optional type conforming to ``BitFieldProjectable``. For example,
+///     use `Bool.self` for single-bit flags, or a custom enumeration for
+///     multi-bit fields representing specific states. If you omit this
+///     argument, the field is projected as a ``MMIO/BitVector`` of the width
+///     of the field.
 ///
 /// For detailed usage examples and explanations, refer to <doc:Registers>.
 @attached(accessor)
@@ -126,9 +128,11 @@ where Value: BitFieldProjectable
 ///     1, 2, and 3) or bit indices (e.g., `5` for bit 5). A bit index is equal
 ///     to a single-bit range, so `5` is equal to `5..<6`. Use `...` if the
 ///     field spans the entire register. See ``MMIO/BitRangeExpression``.
-///   - as: An optional type conforming to ``BitFieldProjectable`` For example,
-///     can use `Bool`.self for single-bit flags, or a custom enumeration for
-///     multi-bit fields representing specific states.
+///   - as: An optional type conforming to ``BitFieldProjectable``. For example,
+///     use `Bool.self` for single-bit flags, or a custom enumeration for
+///     multi-bit fields representing specific states. If you omit this
+///     argument, the field is projected as a ``MMIO/BitVector`` of the width
+///     of the field.
 ///
 /// For detailed usage examples and explanations, refer to <doc:Registers>.
 @attached(accessor)
@@ -157,9 +161,11 @@ where Value: BitFieldProjectable
 ///     1, 2, and 3) or bit indices (e.g., `5` for bit 5). A bit index is equal
 ///     to a single-bit range, so `5` is equal to `5..<6`. Use `...` if the
 ///     field spans the entire register. See ``MMIO/BitRangeExpression``.
-///   - as: An optional type conforming to ``BitFieldProjectable`` For example,
-///     can use `Bool`.self for single-bit flags, or a custom enumeration for
-///     multi-bit fields representing specific states.
+///   - as: An optional type conforming to ``BitFieldProjectable``. For example,
+///     use `Bool.self` for single-bit flags, or a custom enumeration for
+///     multi-bit fields representing specific states. If you omit this
+///     argument, the field is projected as a ``MMIO/BitVector`` of the width
+///     of the field.
 ///
 /// For detailed usage examples and explanations, refer to <doc:Registers>.
 @attached(accessor)
@@ -188,9 +194,11 @@ where Value: BitFieldProjectable
 ///     1, 2, and 3) or bit indices (e.g., `5` for bit 5). A bit index is equal
 ///     to a single-bit range, so `5` is equal to `5..<6`. Use `...` if the
 ///     field spans the entire register. See ``MMIO/BitRangeExpression``.
-///   - as: An optional type conforming to ``BitFieldProjectable`` For example,
-///     can use `Bool`.self for single-bit flags, or a custom enumeration for
-///     multi-bit fields representing specific states.
+///   - as: An optional type conforming to ``BitFieldProjectable``. For example,
+///     use `Bool.self` for single-bit flags, or a custom enumeration for
+///     multi-bit fields representing specific states. If you omit this
+///     argument, the field is projected as a ``MMIO/BitVector`` of the width
+///     of the field.
 ///
 /// For detailed usage examples and explanations, refer to <doc:Registers>.
 @attached(accessor)
