@@ -50,7 +50,7 @@ extension BitFieldMacro {
     // Binding must not have any accessors.
     try binding.requireNoAccessor(context)
 
-    return ["@export(implementation) @inline(always) get { fatalError() }"]
+    return ["@export(implementation) @inline(__always) get { fatalError() }"]
   }
 }
 

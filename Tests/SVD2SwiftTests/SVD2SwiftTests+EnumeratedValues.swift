@@ -111,7 +111,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -141,17 +141,17 @@ extension SVD2SwiftTests {
 
         extension ExamplePeripheral.ExampleRegister {
           struct AValues: BitFieldProjectable, RawRepresentable {
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var bitWidth: Int { 5 }
 
             /// 0b00000
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var _0b00000: Self { Self(rawValue: 0x0) }
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var rawValue: UInt8
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(rawValue: Self.RawValue) {
               self.rawValue = rawValue
             }
@@ -184,7 +184,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         public var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -214,55 +214,55 @@ extension SVD2SwiftTests {
 
         extension ExamplePeripheral.ExampleRegister {
           public struct AValues: BitFieldProjectable, RawRepresentable {
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static var bitWidth: Int { 5 }
 
             public struct Pattern {
-              @export(implementation) @inline(always)
+              @export(implementation) @inline(__always)
               public var rawValue: UInt8
-              @export(implementation) @inline(always)
+              @export(implementation) @inline(__always)
               public var mask: UInt8
 
-              @export(implementation) @inline(always)
+              @export(implementation) @inline(__always)
               public init(rawValue: UInt8, mask: UInt8) {
                 self.rawValue = rawValue
                 self.mask = mask
               }
             }
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static func ~= (pattern: Pattern, value: Self) -> Bool {
               (value.rawValue & pattern.mask) == pattern.rawValue
             }
 
             /// Any
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static var `Any`: Self { Self(rawValue: 0x0) }
 
             /// while
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static var `while`: Self { Self(rawValue: 0x1) }
 
             /// let
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static var `let`: Self { Self(rawValue: 0x2) }
 
             /// switch
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static var `switch`: Pattern { Pattern(rawValue: 0x1c, mask: 0x1c) }
 
             /// switch
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public static func `switch`(_ rawValue: UInt8 = `switch`.rawValue) -> Self {
               let value = Self(rawValue: rawValue)
               precondition(`switch` ~= value, "Invalid bits set in rawValue")
               return value
             }
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var rawValue: UInt8
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(rawValue: Self.RawValue) {
               self.rawValue = rawValue
             }
@@ -283,7 +283,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -313,59 +313,59 @@ extension SVD2SwiftTests {
 
         extension ExamplePeripheral.ExampleRegister {
           struct ExampleEnumeratedValues: BitFieldProjectable, RawRepresentable {
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var bitWidth: Int { 5 }
 
             struct Pattern {
-              @export(implementation) @inline(always)
+              @export(implementation) @inline(__always)
               var rawValue: UInt8
-              @export(implementation) @inline(always)
+              @export(implementation) @inline(__always)
               var mask: UInt8
 
-              @export(implementation) @inline(always)
+              @export(implementation) @inline(__always)
               init(rawValue: UInt8, mask: UInt8) {
                 self.rawValue = rawValue
                 self.mask = mask
               }
             }
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static func ~= (pattern: Pattern, value: Self) -> Bool {
               (value.rawValue & pattern.mask) == pattern.rawValue
             }
 
             /// An example enumerated value 0
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var NamedExample0: Self { Self(rawValue: 0x0) }
 
             /// NamedExample1
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var NamedExample1: Self { Self(rawValue: 0x1) }
 
             /// An example enumerated value 2
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var _0b00010: Self { Self(rawValue: 0x2) }
 
             /// 0b00011
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var _0b00011: Self { Self(rawValue: 0x3) }
 
             /// An example with dont-care bits
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static var ExampleDontCareBits: Pattern { Pattern(rawValue: 0x1c, mask: 0x1c) }
 
             /// An example with dont-care bits
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             static func ExampleDontCareBits(_ rawValue: UInt8 = ExampleDontCareBits.rawValue) -> Self {
               let value = Self(rawValue: rawValue)
               precondition(ExampleDontCareBits ~= value, "Invalid bits set in rawValue")
               return value
             }
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var rawValue: UInt8
 
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(rawValue: Self.RawValue) {
               self.rawValue = rawValue
             }

@@ -111,7 +111,7 @@ extension RegisterValueRead {
   /// This property allows direct manipulation of the view's bits. Use this with
   /// caution, as changes made here bypass typed field accessors.
   @_disfavoredOverload
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public var raw: Value.Raw {
     _read {
       yield Value.Raw(self)
@@ -151,7 +151,7 @@ extension RegisterValueWrite {
   ///
   /// This property allows direct manipulation of the view's bits. Use this with
   /// caution, as changes made here bypass typed field accessors.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public var raw: Value.Raw {
     _read {
       yield Value.Raw(self)

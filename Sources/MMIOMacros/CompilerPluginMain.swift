@@ -12,6 +12,12 @@
 import SwiftCompilerPlugin
 import SwiftSyntaxMacros
 
+// FIXME: Use `@inline(always)` in place of `@inline(__always)` when
+// rdar://194022202 is fixed. The macros in this module emit
+// `@inline(__always)`. When the compiler inlines generic code with
+// `@inline(always)`, it loads the full witness tables of the concrete types,
+// which makes -Onone builds of clients much slower.
+
 @main
 struct CompilerPluginMain: CompilerPlugin {
   let providingMacros: [any Macro.Type] = [

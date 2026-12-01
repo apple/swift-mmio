@@ -63,7 +63,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -112,7 +112,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -161,7 +161,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         public var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -214,7 +214,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -265,7 +265,7 @@ extension SVD2SwiftTests {
         /// An example device
         enum ExampleDevice {
           /// An example peripheral
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           static var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
         }
 
@@ -317,7 +317,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,
@@ -422,7 +422,7 @@ extension SVD2SwiftTests {
         /// An example device
         enum CustomDevice {
           /// An example peripheral
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           static var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
         }
 

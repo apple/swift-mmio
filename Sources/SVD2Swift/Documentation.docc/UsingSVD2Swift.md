@@ -127,12 +127,12 @@ The generated types and peripheral instances should be nested under a "device" t
 Example diff:
 ```diff
 - /// An example peripheral
-- @export(implementation) @inline(always)
+- @export(implementation) @inline(__always)
 - var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 + /// An example device
 + enum ExampleDevice {
 +   /// An example peripheral
-+   @export(implementation) @inline(always)
++   @export(implementation) @inline(__always)
 +   static var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 + }
 ```
@@ -151,7 +151,7 @@ Example diff:
 ```diff
 - enum ExampleDevice {
 + struct ExampleDevice {
--   @export(implementation) @inline(always)
+-   @export(implementation) @inline(__always)
 -   static var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 +   let exampleperipheral = ExamplePeripheral(unsafeAddress: 0x1000)
 ```

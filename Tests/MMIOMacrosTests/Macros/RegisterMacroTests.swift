@@ -176,13 +176,13 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
@@ -195,13 +195,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -236,13 +236,13 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
@@ -255,13 +255,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -291,13 +291,13 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -315,31 +315,31 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v2: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V2.insertBits(newValue, into: &self.storage)
               }
             }
@@ -351,13 +351,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -387,13 +387,13 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -411,31 +411,31 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v2: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V2.insertBits(newValue, into: &self.storage)
               }
             }
@@ -447,22 +447,22 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: Bool {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extract(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insert(newValue, into: &self.storage)
               }
             }
@@ -489,7 +489,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -505,22 +505,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
@@ -532,22 +532,22 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt16 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extract(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insert(newValue, into: &self.storage)
               }
             }
@@ -574,7 +574,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -590,22 +590,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
@@ -617,22 +617,22 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt16 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extract(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insert(newValue, into: &self.storage)
               }
             }
@@ -659,7 +659,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -675,22 +675,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
@@ -702,22 +702,22 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extract(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insert(newValue, into: &self.storage)
               }
             }
@@ -746,13 +746,13 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -770,35 +770,35 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.Read) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.Write) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v2: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V2.insertBits(newValue, into: &self.storage)
               }
             }
@@ -806,15 +806,15 @@ struct RegisterMacroTests {
 
           struct Read: RegisterValueRead {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v1: Bool {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extract(from: self.storage)
               }
             }
@@ -822,24 +822,24 @@ struct RegisterMacroTests {
 
           struct Write: RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Read) {
               // FIXME: mask off bits
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v2: Bool {
               @available(*, deprecated, message: "API misuse; read from write view returns the value to be written, not the value initially read.")
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V2.extract(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V2.insert(newValue, into: &self.storage)
               }
             }
@@ -866,7 +866,7 @@ struct RegisterMacroTests {
         struct OtherRangeTypes0 {
           @available(*, unavailable)
           var unbounded: Unbounded {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -882,22 +882,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes0
             typealias Storage = UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var unbounded: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Unbounded.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Unbounded.insertBits(newValue, into: &self.storage)
               }
             }
@@ -909,13 +909,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = OtherRangeTypes0
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -945,13 +945,13 @@ struct RegisterMacroTests {
         struct OtherRangeTypes1 {
           @available(*, unavailable)
           var partialThrough: PartialThrough {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var partialFrom: PartialFrom {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -969,31 +969,31 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes1
             typealias Storage = UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var partialThrough: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 PartialThrough.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 PartialThrough.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var partialFrom: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 PartialFrom.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 PartialFrom.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1005,13 +1005,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = OtherRangeTypes1
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1041,13 +1041,13 @@ struct RegisterMacroTests {
         struct OtherRangeTypes2 {
           @available(*, unavailable)
           var partialUpTo: PartialUpTo {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var closed: Closed {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1065,31 +1065,31 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes2
             typealias Storage = UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var partialUpTo: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 PartialUpTo.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 PartialUpTo.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var closed: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Closed.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Closed.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1101,13 +1101,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = OtherRangeTypes2
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1137,13 +1137,13 @@ struct RegisterMacroTests {
         struct SingleBit {
           @available(*, unavailable)
           var low: Low {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var high: High {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1161,31 +1161,31 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = SingleBit
             typealias Storage = UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var low: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Low.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Low.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var high: UInt32 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 High.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 High.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1197,13 +1197,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = SingleBit
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt32
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1233,13 +1233,13 @@ struct RegisterMacroTests {
         public struct S {
           @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1257,35 +1257,35 @@ struct RegisterMacroTests {
           public struct Raw: RegisterValueRaw {
             public typealias Value = S
             public typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(_ value: Value.Read) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(_ value: Value.Write) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var v1: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V1.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var v2: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V2.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1293,15 +1293,15 @@ struct RegisterMacroTests {
 
           public struct Read: RegisterValueRead {
             public typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var v1: Bool {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V1.extract(from: self.storage)
               }
             }
@@ -1309,24 +1309,24 @@ struct RegisterMacroTests {
 
           public struct Write: RegisterValueWrite {
             public typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(_ value: Raw) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public init(_ value: Read) {
               // FIXME: mask off bits
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             public var v2: Bool {
               @available(*, deprecated, message: "API misuse; read from write view returns the value to be written, not the value initially read.")
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V2.extract(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V2.insert(newValue, into: &self.storage)
               }
             }
@@ -1353,7 +1353,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1369,22 +1369,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1396,13 +1396,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1447,7 +1447,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1463,22 +1463,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1490,13 +1490,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1541,7 +1541,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1557,22 +1557,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1584,13 +1584,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1635,7 +1635,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1651,22 +1651,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var v: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 V.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1678,13 +1678,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1729,7 +1729,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var field: Field {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1745,22 +1745,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt64
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var field: UInt64 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Field.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Field.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1772,13 +1772,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt64
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1838,7 +1838,7 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var field: Field {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1854,22 +1854,22 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var field: UInt8 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Field.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Field.insertBits(newValue, into: &self.storage)
               }
             }
@@ -1881,13 +1881,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt8
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }
@@ -1946,25 +1946,25 @@ struct RegisterMacroTests {
         struct S {
           @available(*, unavailable)
           var field0: Field0 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var field1: Field1 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var field2: Field2 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
           @available(*, unavailable)
           var field3: Field3 {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1986,49 +1986,49 @@ struct RegisterMacroTests {
           struct Raw: RegisterValueRaw {
             typealias Value = S
             typealias Storage = UInt64
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: Storage
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ storage: Storage) {
               self.storage = storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var field0: UInt64 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Field0.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Field0.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var field1: UInt64 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Field1.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Field1.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var field2: UInt64 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Field2.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Field2.insertBits(newValue, into: &self.storage)
               }
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var field3: UInt64 {
-              @export(implementation) @inline(always) get {
+              @export(implementation) @inline(__always) get {
                 Field3.extractBits(from: self.storage)
               }
-              @export(implementation) @inline(always) set {
+              @export(implementation) @inline(__always) set {
                 Field3.insertBits(newValue, into: &self.storage)
               }
             }
@@ -2040,13 +2040,13 @@ struct RegisterMacroTests {
 
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             var storage: UInt64
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
             }
-            @export(implementation) @inline(always)
+            @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
             }

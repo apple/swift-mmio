@@ -69,23 +69,23 @@ extension RegisterBlockMacro: MMIOMemberMacro {
 
     return [
       """
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(accessLevel)let unsafeAddress: UInt
       """,
       """
       #if !FEATURE_INTERPOSABLE
       @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
       #endif
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(accessLevel)var interposer: (any MMIOInterposer)? {
-        @export(implementation) @inline(always) get {
+        @export(implementation) @inline(__always) get {
           #if FEATURE_INTERPOSABLE
           self._interposer
           #else
           nil
           #endif
         }
-        @export(implementation) @inline(always) set {
+        @export(implementation) @inline(__always) set {
           #if FEATURE_INTERPOSABLE
           self._interposer = newValue
           #endif
@@ -94,12 +94,12 @@ extension RegisterBlockMacro: MMIOMemberMacro {
       """,
       """
       #if FEATURE_INTERPOSABLE
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       internal var _interposer: (any MMIOInterposer)?
       #endif
       """,
       """
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(accessLevel)init(unsafeAddress: UInt) {
         self.unsafeAddress = unsafeAddress
       }
@@ -108,7 +108,7 @@ extension RegisterBlockMacro: MMIOMemberMacro {
       #if !FEATURE_INTERPOSABLE
       @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
       #endif
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(accessLevel)init(unsafeAddress: UInt, interposer: (any MMIOInterposer)?) {
         self.unsafeAddress = unsafeAddress
         self.interposer = interposer
