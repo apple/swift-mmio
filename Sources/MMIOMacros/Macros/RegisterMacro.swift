@@ -15,6 +15,8 @@ import SwiftSyntaxBuilder
 import SwiftSyntaxMacros
 
 public struct RegisterMacro {
+  static var formatMode: FormatMode { .disabled }
+
   @Argument(label: "bitWidth")
   var bitWidth: BitWidth
 }
@@ -150,7 +152,10 @@ extension RegisterMacro: MMIOExtensionMacro {
     // Only create extension when applied to struct decls.
     guard declaration.is(StructDeclSyntax.self) else { return [] }
 
-    let `extension`: DeclSyntax = "extension \(type.trimmed): RegisterValue {}"
+    let `extension`: DeclSyntax = """
+      extension \(type.trimmed): RegisterValue {
+      }
+      """
 
     return [try `extension`.requireAs(ExtensionDeclSyntax.self, context)]
   }

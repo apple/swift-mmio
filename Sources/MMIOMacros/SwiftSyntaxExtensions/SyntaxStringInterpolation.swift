@@ -13,15 +13,20 @@ import SwiftSyntax
 import SwiftSyntaxBuilder
 
 extension SyntaxStringInterpolation {
-  mutating func appendInterpolation(
-    nodes: [some SyntaxProtocol],
-    intermediateTrivia: Trivia = .newline
-  ) {
-    guard let first = nodes.first else { return }
-    self.appendInterpolation(first)
-    for node in nodes.dropFirst() {
-      self.appendInterpolation(intermediateTrivia)
-      self.appendInterpolation(node)
+  mutating func appendInterpolation(nodes: [some SyntaxProtocol]) {
+    let newline = UInt8(ascii: "\n")
+    let indentation = Array("  ".utf8)
+    var text: [UInt8] = []
+    for (index, node) in nodes.enumerated() {
+      if index > 0 {
+        text.append(newline)
+        text.append(contentsOf: indentation)
+      }
+      for byte in node.syntaxTextBytes {
+        text.append(byte)
+        if byte == newline { text.append(contentsOf: indentation) }
+      }
     }
+    self.appendInterpolation(raw: String(decoding: text, as: UTF8.self))
   }
 }

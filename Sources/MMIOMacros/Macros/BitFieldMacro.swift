@@ -26,6 +26,8 @@ protocol BitFieldMacro: MMIOAccessorMacro, ParsableMacro {
 }
 
 extension BitFieldMacro {
+  public static var formatMode: FormatMode { .disabled }
+
   func expansion(
     of node: AttributeSyntax,
     providingAccessorsOf declaration: some DeclSyntaxProtocol,
@@ -50,7 +52,13 @@ extension BitFieldMacro {
     // Binding must not have any accessors.
     try binding.requireNoAccessor(context)
 
-    return ["@export(implementation) @inline(__always) get { fatalError() }"]
+    return [
+      """
+        @export(implementation) @inline(__always) get {
+          fatalError()
+        }
+      """
+    ]
   }
 }
 

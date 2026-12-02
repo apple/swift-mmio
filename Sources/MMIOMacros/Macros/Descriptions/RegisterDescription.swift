@@ -26,7 +26,12 @@ extension RegisterDescription {
     var declarations: [DeclSyntax] = []
     // Create a private init and a Never instance property to prevent users from
     // instancing the layout type directly.
-    declarations.append("private init() { fatalError() }")
+    declarations.append(
+      """
+      private init() {
+        fatalError()
+      }
+      """)
     declarations.append("private var _never: Never")
 
     // Create bit field types for each field contained in the layout type.
@@ -94,7 +99,7 @@ extension RegisterDescription {
     declarations.append(
       """
       \(self.accessLevel)struct Raw: RegisterValueRaw {
-        \(self.accessLevel)typealias Value = \(self.name)
+        \(self.accessLevel)typealias Value = \(self.name.trimmed)
         \(self.accessLevel)typealias Storage = UInt\(raw: self.bitWidth)
         @export(implementation) @inline(__always)
         \(self.accessLevel)var storage: Storage
@@ -102,8 +107,7 @@ extension RegisterDescription {
         \(self.accessLevel)init(_ storage: Storage) {
           self.storage = storage
         }
-        \(nodes: initDeclarations)
-        \(nodes: bitFieldDeclarations)
+        \(nodes: initDeclarations + bitFieldDeclarations)
       }
       """)
     return declarations
@@ -121,23 +125,26 @@ extension RegisterDescription {
       .bitFields
       .compactMap { $0.readWriteVariableDeclaration() }
 
+    let initDeclaration: DeclSyntax = """
+      @export(implementation) @inline(__always)
+      \(self.accessLevel)init(_ value: Raw) {
+        self.storage = value.storage
+      }
+      """
+
     // Produce Read-Write type declaration.
     declarations.append(
       """
       \(self.accessLevel)\
       struct ReadWrite: RegisterValueRead, RegisterValueWrite {
-        \(self.accessLevel)typealias Value = \(self.name)
+        \(self.accessLevel)typealias Value = \(self.name.trimmed)
         @export(implementation) @inline(__always)
         \(self.accessLevel)var storage: UInt\(raw: self.bitWidth)
         @export(implementation) @inline(__always)
         \(self.accessLevel)init(_ value: ReadWrite) {
           self.storage = value.storage
         }
-        @export(implementation) @inline(__always)
-        \(self.accessLevel)init(_ value: Raw) {
-          self.storage = value.storage
-        }
-        \(nodes: bitFieldDeclarations)
+        \(nodes: [initDeclaration] + bitFieldDeclarations)
       }
       """)
     return declarations
@@ -151,16 +158,21 @@ extension RegisterDescription {
       .bitFields
       .compactMap { $0.readVariableDeclaration() }
 
+    let initDeclaration: DeclSyntax = """
+      @export(implementation) @inline(__always)
+      \(self.accessLevel)init(_ value: Raw) {
+        self.storage = value.storage
+      }
+      """
+
     // Produce Read type declaration.
     declarations.append(
       """
       \(self.accessLevel)struct Read: RegisterValueRead {
-        \(self.accessLevel)typealias Value = \(self.name)
+        \(self.accessLevel)typealias Value = \(self.name.trimmed)
         @export(implementation) @inline(__always)
         \(self.accessLevel)var storage: UInt\(raw: self.bitWidth)
-        @export(implementation) @inline(__always)
-        \(self.accessLevel)init(_ value: Raw) { self.storage = value.storage }
-        \(nodes: bitFieldDeclarations)
+        \(nodes: [initDeclaration] + bitFieldDeclarations)
       }
       """)
     return declarations
@@ -174,23 +186,26 @@ extension RegisterDescription {
       .bitFields
       .compactMap { $0.writeVariableDeclaration() }
 
+    let initDeclaration: DeclSyntax = """
+      @export(implementation) @inline(__always)
+      \(self.accessLevel)init(_ value: Read) {
+        // FIXME: mask off bits
+        self.storage = value.storage
+      }
+      """
+
     // Produce Write type declaration.
     declarations.append(
       """
       \(self.accessLevel)struct Write: RegisterValueWrite {
-        \(self.accessLevel)typealias Value = \(self.name)
+        \(self.accessLevel)typealias Value = \(self.name.trimmed)
         @export(implementation) @inline(__always)
         \(self.accessLevel)var storage: UInt\(raw: self.bitWidth)
         @export(implementation) @inline(__always)
         \(self.accessLevel)init(_ value: Raw) {
           self.storage = value.storage
         }
-        @export(implementation) @inline(__always)
-        \(self.accessLevel)init(_ value: Read) {
-          // FIXME: mask off bits
-          self.storage = value.storage
-        }
-        \(nodes: bitFieldDeclarations)
+        \(nodes: [initDeclaration] + bitFieldDeclarations)
       }
       """)
     return declarations
