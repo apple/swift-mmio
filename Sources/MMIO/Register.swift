@@ -9,6 +9,12 @@
 //
 //===----------------------------------------------------------------------===//
 
+// FIXME: Use `@inline(always)` in place of `@inline(__always)` when
+// rdar://194022202 is fixed. The declarations in this module use
+// `@inline(__always)`. When the compiler inlines generic code with
+// `@inline(always)`, it loads the full witness tables of the concrete types,
+// which makes -Onone builds of clients much slower.
+
 /// A type that provides access to a hardware memory-mapped register.
 ///
 /// `Register` is the primary mechanism for interacting with a hardware register
@@ -86,7 +92,7 @@ where Value: RegisterValue {
   ///   data corruption, or system instability. Always verify addresses against
   ///   official hardware documentation. See <doc:Safety-Considerations>
   ///   for more details on safety.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public var unsafeAddress: UInt
 
   /// An optional interposer instance for intercepting memory accesses,
@@ -104,16 +110,16 @@ where Value: RegisterValue {
     *, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers."
   )
   #endif
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public var interposer: (any MMIOInterposer)? {
-    @export(implementation) @inline(always) get {
+    @export(implementation) @inline(__always) get {
       #if FEATURE_INTERPOSABLE
       self._interposer
       #else
       nil
       #endif
     }
-    @export(implementation) @inline(always) set {
+    @export(implementation) @inline(__always) set {
       #if FEATURE_INTERPOSABLE
       self._interposer = newValue
       #endif
@@ -121,13 +127,13 @@ where Value: RegisterValue {
   }
 
   #if FEATURE_INTERPOSABLE
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   internal var _interposer: (any MMIOInterposer)?
   #endif
 
   /// Internal check to ensure the register's memory address is correctly
   /// aligned.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   static func preconditionAligned(unsafeAddress: UInt) {
     let alignment = MemoryLayout<Value.Raw.Storage>.alignment
     #if hasFeature(Embedded)
@@ -150,7 +156,7 @@ where Value: RegisterValue {
   ///
   /// - Parameter unsafeAddress: The absolute memory address of the hardware
   ///   register.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public init(unsafeAddress: UInt) {
     Self.preconditionAligned(unsafeAddress: unsafeAddress)
     self.unsafeAddress = unsafeAddress
@@ -172,7 +178,7 @@ where Value: RegisterValue {
     *, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers."
   )
   #endif
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public init(unsafeAddress: UInt, interposer: (any MMIOInterposer)?) {
     Self.preconditionAligned(unsafeAddress: unsafeAddress)
     self.unsafeAddress = unsafeAddress
@@ -182,7 +188,7 @@ where Value: RegisterValue {
 
 extension Register {
   /// A pointer to the memory location of the register.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   var pointer: UnsafeMutablePointer<Value.Raw.Storage> {
     // Unsafety is justified by the `unsafeAddress` initializer precondition
     // and the nature of MMIO.
@@ -212,7 +218,7 @@ extension Register {
   ///
   /// - Returns: A `Value.Read` instance representing the current state of the
   ///   register.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public func read() -> Value.Read {
     let storage: Value.Raw.Storage
     #if FEATURE_INTERPOSABLE
@@ -255,7 +261,7 @@ extension Register {
   ///
   /// - Parameter newValue: A `Value.Write` instance containing the data to be
   ///   written.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public func write(_ newValue: Value.Write) {
     let storage = Value.Raw(newValue).storage
     #if FEATURE_INTERPOSABLE
@@ -301,7 +307,7 @@ extension Register {
   ///   Modify this view to set the desired register state.
   ///
   /// - Returns: The value returned by the `body` closure, if any.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public func write<T>(_ body: (inout Value.Write) -> (T)) -> T {
     var newValue = Value.Write(Value.Raw(0))  // Initialize with all zeros
     let returnValue = body(&newValue)
@@ -341,7 +347,7 @@ extension Register {
   ///   `inout Value.Write` view for modification.
   ///
   /// - Returns: The value returned by the `body` closure, if any.
-  @export(implementation) @inline(always) @_disfavoredOverload
+  @export(implementation) @inline(__always) @_disfavoredOverload
   public func modify<T>(_ body: (Value.Read, inout Value.Write) -> (T)) -> T {
     let value = self.read()
     var newValue = Value.Write(value)  // Initialize Write view from Read view
@@ -366,7 +372,7 @@ extension Register where Value.Read == Value.Write {
       use the 'modify' method with a single 'inout ReadWrite' parameter: \
       'myRegister.modify { view in ... }'.
       """)
-  @export(implementation) @inline(always) @_disfavoredOverload
+  @export(implementation) @inline(__always) @_disfavoredOverload
   public func modify<T>(_ body: (Value.Read, inout Value.Write) -> (T)) -> T {
     var value = self.read() // Value.Read is also Value.Write
     let returnValue = body(value, &value)
@@ -407,7 +413,7 @@ extension Register where Value.Read == Value.Write {
   ///   (which is also `Value.Read`) view for modification.
   ///
   /// - Returns: The value returned by the `body` closure, if any.
-  @export(implementation) @inline(always)
+  @export(implementation) @inline(__always)
   public func modify<T>(_ body: (inout Value.Write) -> (T)) -> T {
     var value = self.read()  // Value.Read is also Value.Write
     let returnValue = body(&value)

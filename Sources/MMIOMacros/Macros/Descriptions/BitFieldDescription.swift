@@ -54,12 +54,12 @@ extension BitFieldDescription {
 extension BitFieldDescription {
   func rawVariableDeclaration() -> DeclSyntax {
     """
-    @export(implementation) @inline(always)
+    @export(implementation) @inline(__always)
     \(self.accessLevel)var \(self.fieldName): \(self.storageType()) {
-      @export(implementation) @inline(always) get {
+      @export(implementation) @inline(__always) get {
         \(self.fieldType).extractBits(from: self.storage)
       }
-      @export(implementation) @inline(always) set {
+      @export(implementation) @inline(__always) set {
         \(self.fieldType).insertBits(newValue, into: &self.storage)
       }
     }
@@ -76,12 +76,12 @@ extension BitFieldDescription {
     }
 
     return """
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(self.accessLevel)var \(self.fieldName): \(projectedType) {
-        @export(implementation) @inline(always) get {
+        @export(implementation) @inline(__always) get {
           \(self.fieldType).extract(from: self.storage)
         }
-        @export(implementation) @inline(always) set {
+        @export(implementation) @inline(__always) set {
           \(self.fieldType).insert(newValue, into: &self.storage)
         }
       }
@@ -97,9 +97,9 @@ extension BitFieldDescription {
     }
 
     return """
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(self.accessLevel)var \(self.fieldName): \(projectedType) {
-        @export(implementation) @inline(always) get {
+        @export(implementation) @inline(__always) get {
           \(self.fieldType).extract(from: self.storage)
         }
       }
@@ -118,13 +118,13 @@ extension BitFieldDescription {
     // blocked-by: rdar://116130327 (Customizable deprecation messages)
 
     return """
-      @export(implementation) @inline(always)
+      @export(implementation) @inline(__always)
       \(self.accessLevel)var \(self.fieldName): \(projectedType) {
         @available(*, deprecated, message: "API misuse; read from write view returns the value to be written, not the value initially read.")
-        @export(implementation) @inline(always) get {
+        @export(implementation) @inline(__always) get {
           \(self.fieldType).extract(from: self.storage)
         }
-        @export(implementation) @inline(always) set {
+        @export(implementation) @inline(__always) set {
           \(self.fieldType).insert(newValue, into: &self.storage)
         }
       }

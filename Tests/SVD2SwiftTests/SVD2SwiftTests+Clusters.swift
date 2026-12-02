@@ -81,7 +81,7 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// An example peripheral
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var exampleperipheral: ExamplePeripheral { ExamplePeripheral(unsafeAddress: 0x1000) }
 
         """,

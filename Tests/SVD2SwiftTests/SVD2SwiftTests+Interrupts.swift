@@ -59,15 +59,15 @@ extension SVD2SwiftTests {
         import MMIO
 
         /// Timer 0
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var timer0: TIMER0 { TIMER0(unsafeAddress: 0x1000) }
 
         /// Timer 1
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var timer1: TIMER1 { TIMER1(unsafeAddress: 0x2000) }
 
         /// Watchdog
-        @export(implementation) @inline(always)
+        @export(implementation) @inline(__always)
         var wdt: WDT { WDT(unsafeAddress: 0x3000) }
 
         /// Device interrupts, by NVIC number.

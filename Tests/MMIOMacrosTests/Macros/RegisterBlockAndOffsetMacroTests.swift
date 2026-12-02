@@ -43,7 +43,7 @@ struct RegisterBlockAndOffsetMacroTests {
       expandedSource: """
         struct I2C {
           var control: Control {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               return .init(unsafeAddress: self.unsafeAddress + (0x0), interposer: self.interposer)
               #else
@@ -52,7 +52,7 @@ struct RegisterBlockAndOffsetMacroTests {
             }
           }
           var dr: Register<DR> {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               return .init(unsafeAddress: self.unsafeAddress + (0x8), interposer: self.interposer)
               #else
@@ -61,22 +61,22 @@ struct RegisterBlockAndOffsetMacroTests {
             }
           }
 
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           let unsafeAddress: UInt
 
           #if !FEATURE_INTERPOSABLE
           @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
           #endif
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           var interposer: (any MMIOInterposer)? {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               self._interposer
               #else
               nil
               #endif
             }
-            @export(implementation) @inline(always) set {
+            @export(implementation) @inline(__always) set {
               #if FEATURE_INTERPOSABLE
               self._interposer = newValue
               #endif
@@ -84,11 +84,11 @@ struct RegisterBlockAndOffsetMacroTests {
           }
 
           #if FEATURE_INTERPOSABLE
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           internal var _interposer: (any MMIOInterposer)?
           #endif
 
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           init(unsafeAddress: UInt) {
             self.unsafeAddress = unsafeAddress
           }
@@ -96,7 +96,7 @@ struct RegisterBlockAndOffsetMacroTests {
           #if !FEATURE_INTERPOSABLE
           @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
           #endif
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           init(unsafeAddress: UInt, interposer: (any MMIOInterposer)?) {
             self.unsafeAddress = unsafeAddress
             self.interposer = interposer
@@ -127,7 +127,7 @@ struct RegisterBlockAndOffsetMacroTests {
       expandedSource: """
         struct I2C {
           var control: Control {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               return .init(unsafeAddress: self.unsafeAddress + (0x000), stride: 0x10, count: 0x08, interposer: self.interposer)
               #else
@@ -136,7 +136,7 @@ struct RegisterBlockAndOffsetMacroTests {
             }
           }
           var dr: Register<DR> {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               return .init(unsafeAddress: self.unsafeAddress + (0x100), stride: 0x10, count: 0x10, interposer: self.interposer)
               #else
@@ -145,22 +145,22 @@ struct RegisterBlockAndOffsetMacroTests {
             }
           }
 
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           let unsafeAddress: UInt
 
           #if !FEATURE_INTERPOSABLE
           @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
           #endif
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           var interposer: (any MMIOInterposer)? {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               self._interposer
               #else
               nil
               #endif
             }
-            @export(implementation) @inline(always) set {
+            @export(implementation) @inline(__always) set {
               #if FEATURE_INTERPOSABLE
               self._interposer = newValue
               #endif
@@ -168,11 +168,11 @@ struct RegisterBlockAndOffsetMacroTests {
           }
 
           #if FEATURE_INTERPOSABLE
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           internal var _interposer: (any MMIOInterposer)?
           #endif
 
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           init(unsafeAddress: UInt) {
             self.unsafeAddress = unsafeAddress
           }
@@ -180,7 +180,7 @@ struct RegisterBlockAndOffsetMacroTests {
           #if !FEATURE_INTERPOSABLE
           @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
           #endif
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           init(unsafeAddress: UInt, interposer: (any MMIOInterposer)?) {
             self.unsafeAddress = unsafeAddress
             self.interposer = interposer
@@ -211,7 +211,7 @@ struct RegisterBlockAndOffsetMacroTests {
       expandedSource: """
         public struct I2C {
           var control: Control {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               return .init(unsafeAddress: self.unsafeAddress + (0x0), interposer: self.interposer)
               #else
@@ -220,7 +220,7 @@ struct RegisterBlockAndOffsetMacroTests {
             }
           }
           var dr: Register<DR> {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               return .init(unsafeAddress: self.unsafeAddress + (0x8), interposer: self.interposer)
               #else
@@ -229,22 +229,22 @@ struct RegisterBlockAndOffsetMacroTests {
             }
           }
 
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           public let unsafeAddress: UInt
 
           #if !FEATURE_INTERPOSABLE
           @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
           #endif
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           public var interposer: (any MMIOInterposer)? {
-            @export(implementation) @inline(always) get {
+            @export(implementation) @inline(__always) get {
               #if FEATURE_INTERPOSABLE
               self._interposer
               #else
               nil
               #endif
             }
-            @export(implementation) @inline(always) set {
+            @export(implementation) @inline(__always) set {
               #if FEATURE_INTERPOSABLE
               self._interposer = newValue
               #endif
@@ -252,11 +252,11 @@ struct RegisterBlockAndOffsetMacroTests {
           }
 
           #if FEATURE_INTERPOSABLE
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           internal var _interposer: (any MMIOInterposer)?
           #endif
 
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           public init(unsafeAddress: UInt) {
             self.unsafeAddress = unsafeAddress
           }
@@ -264,7 +264,7 @@ struct RegisterBlockAndOffsetMacroTests {
           #if !FEATURE_INTERPOSABLE
           @available(*, deprecated, message: "Define FEATURE_INTERPOSABLE to enable interposers.")
           #endif
-          @export(implementation) @inline(always)
+          @export(implementation) @inline(__always)
           public init(unsafeAddress: UInt, interposer: (any MMIOInterposer)?) {
             self.unsafeAddress = unsafeAddress
             self.interposer = interposer
