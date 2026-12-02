@@ -18,6 +18,10 @@ This changelog's format is based on
   macro application, e.g. `@ReadWrite(bits: 0, 4..<6)`.
 - Adds support for 64-bit registers on arm64_32, which has 64-bit general
   purpose registers.
+- Adds an `Interrupt` enum to the code that `SVD2Swift` generates for a
+  device, with a case for each interrupt that the SVD file describes. An
+  interrupt that has the same number as another interrupt is a `static let`
+  alias.
 
 ### Changes
 
@@ -53,9 +57,17 @@ This changelog's format is based on
   register is used from one isolation domain unless the code shares it
   through an actor or a lock.
 - Makes `@RegisterBlock` types explicitly not `Sendable`, like `Register`.
-  `SVD2Swift` now exports global and static peripherals as
-  `nonisolated(unsafe)`. Use `--instance-member-peripherals` to make the
-  compiler check how tasks share peripherals.
+  `SVD2Swift` now exports global and static peripherals as computed
+  properties. Use `--instance-member-peripherals` to make the compiler check
+  how tasks share peripherals.
+- Updates the `swift-syntax` dependency to 603.0.1.
+- Changes MMIO, and the code that its macros and `SVD2Swift` generate, to use
+  `@export(implementation)` in place of `@inlinable`. Clients get the
+  definitions, and the defining module no longer has symbols for them.
+  `SVD2Swift` now generates enumerated values, patterns, and `bitWidth` as
+  computed properties.
+- Makes the macros expand faster. On top of the bit field change above, a
+  release build of 128 registers takes about 15% less time.
 
 ### Fixes
 
@@ -74,6 +86,16 @@ This changelog's format is based on
 - Fixes bit fields projected as `Int8`, `Int16`, `Int32`, or `Int64` to read
   and write negative values as two's complement bits instead of trapping, e.g.
   an 8-bit field with bits `0xff` now reads as `-1` when projected as `Int8`.
+- Fixes release builds of `SVD2LLDB`, which removed the plugin's
+  initialization symbol.
+- Fixes SVD decoding of derived peripherals, clusters, and registers to
+  inherit the register properties, e.g. the size, of the element that they
+  derive from.
+- Fixes `SVD2Swift` to escape enumerated value names that are reserved Swift
+  keywords, e.g. `while`.
+- Fixes `SVD2Swift` pattern factories for enumerated values with don't-care
+  bits, which did not compile, and stores pattern values in the raw value type
+  of the field.
 
 <!--
 Add new items at the end of the relevant section under **Unreleased**.
