@@ -68,6 +68,10 @@ This changelog's format is based on
   computed properties.
 - Makes the macros expand faster. On top of the bit field change above, a
   release build of 128 registers takes about 15% less time.
+- Changes the bit field macros to mark the getter of each bit field property
+  as unavailable, in place of `@Register` marking the property. A use of a bit
+  field property now reports that its getter is unavailable. `@Register` no
+  longer has a member attribute role, which makes macro expansion faster.
 
 ### Fixes
 

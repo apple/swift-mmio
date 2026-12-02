@@ -52,9 +52,10 @@ extension BitFieldMacro {
     // Binding must not have any accessors.
     try binding.requireNoAccessor(context)
 
+    // Bit fields are accessed through the `Raw`, `Read`, and `Write` views.
     return [
       """
-        @export(implementation) @inline(__always) get {
+        @available(*, unavailable) @export(implementation) @inline(__always) get {
           fatalError()
         }
       """

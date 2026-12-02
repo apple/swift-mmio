@@ -116,28 +116,6 @@ extension RegisterMacro: MMIOMemberMacro {
   }
 }
 
-extension RegisterMacro: MMIOMemberAttributeMacro {
-  static var memberAttributeMacroSuppressParsingDiagnostics: Bool { true }
-
-  func expansion(
-    of node: AttributeSyntax,
-    attachedTo declaration: some DeclGroupSyntax,
-    providingAttributesFor member: some DeclSyntaxProtocol,
-    in context: MacroContext<Self, some MacroExpansionContext>
-  ) throws -> [AttributeSyntax] {
-    // Avoid duplicating diagnostics produced by `MemberMacro` conformance.
-    let context = MacroContext.makeSuppressingDiagnostics(Self.self)
-    // Only apply unavailable annotations to var member decls of a struct decl
-    // with exactly one bitField attribute.
-    guard
-      declaration.is(StructDeclSyntax.self),
-      let variableDecl = member.as(VariableDeclSyntax.self),
-      (try? variableDecl.requireMacro(bitFieldMacros, context)) != nil
-    else { return [] }
-    return ["@available(*, unavailable)"]
-  }
-}
-
 extension RegisterMacro: MMIOExtensionMacro {
   static var extensionMacroSuppressParsingDiagnostics: Bool { true }
 

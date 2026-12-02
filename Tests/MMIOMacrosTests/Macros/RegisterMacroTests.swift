@@ -285,15 +285,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -380,15 +378,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -482,9 +478,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -567,9 +562,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -652,9 +646,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -739,15 +732,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -859,9 +850,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct OtherRangeTypes0 {
-          @available(*, unavailable)
           var unbounded: Unbounded {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -937,15 +927,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct OtherRangeTypes1 {
-          @available(*, unavailable)
           var partialThrough: PartialThrough {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var partialFrom: PartialFrom {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1032,15 +1020,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct OtherRangeTypes2 {
-          @available(*, unavailable)
           var partialUpTo: PartialUpTo {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var closed: Closed {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1127,15 +1113,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct SingleBit {
-          @available(*, unavailable)
           var low: Low {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var high: High {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1222,15 +1206,13 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         public struct S {
-          @available(*, unavailable)
           var v1: V1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var v2: V2 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1342,9 +1324,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1435,9 +1416,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1528,9 +1508,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1621,9 +1600,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var v: V {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1714,9 +1692,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var field: Field {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1822,9 +1799,8 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var field: Field {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
@@ -1929,27 +1905,23 @@ struct RegisterMacroTests {
       """,
       expandedSource: """
         struct S {
-          @available(*, unavailable)
           var field0: Field0 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var field1: Field1 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var field2: Field2 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
-          @available(*, unavailable)
           var field3: Field3 {
-            @export(implementation) @inline(__always) get {
+            @available(*, unavailable) @export(implementation) @inline(__always) get {
               fatalError()
             }
           }
