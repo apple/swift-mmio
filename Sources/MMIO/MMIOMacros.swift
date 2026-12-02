@@ -81,7 +81,6 @@ public macro RegisterBlock(offset: Int, stride: Int, count: Int) =
 ///
 /// For detailed usage examples and explanations, refer to <doc:Registers>.
 @attached(member, names: arbitrary)
-@attached(memberAttribute)
 @attached(extension, conformances: RegisterValue)
 public macro Register(bitWidth: Int) =
   #externalMacro(module: "MMIOMacros", type: "RegisterMacro")
