@@ -56,7 +56,7 @@ extension BitFieldMacro {
     return [
       """
         @available(*, unavailable) @export(implementation) @inline(__always) get {
-          fatalError()
+          _mmioFatalError()
         }
       """
     ]

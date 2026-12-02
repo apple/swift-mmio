@@ -168,7 +168,7 @@ struct RegisterMacroTests {
           var v: Void { _modify {} }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -226,7 +226,7 @@ struct RegisterMacroTests {
         struct S {
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -287,17 +287,17 @@ struct RegisterMacroTests {
         struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var v2: V2 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -380,17 +380,17 @@ struct RegisterMacroTests {
         struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var v2: V2 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -480,12 +480,12 @@ struct RegisterMacroTests {
         struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -564,12 +564,12 @@ struct RegisterMacroTests {
         struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -648,12 +648,12 @@ struct RegisterMacroTests {
         struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -734,17 +734,17 @@ struct RegisterMacroTests {
         struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var v2: V2 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -852,12 +852,12 @@ struct RegisterMacroTests {
         struct OtherRangeTypes0 {
           var unbounded: Unbounded {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -929,17 +929,17 @@ struct RegisterMacroTests {
         struct OtherRangeTypes1 {
           var partialThrough: PartialThrough {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var partialFrom: PartialFrom {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1022,17 +1022,17 @@ struct RegisterMacroTests {
         struct OtherRangeTypes2 {
           var partialUpTo: PartialUpTo {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var closed: Closed {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1115,17 +1115,17 @@ struct RegisterMacroTests {
         struct SingleBit {
           var low: Low {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var high: High {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1208,17 +1208,17 @@ struct RegisterMacroTests {
         public struct S {
           var v1: V1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var v2: V2 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1326,12 +1326,12 @@ struct RegisterMacroTests {
         struct S {
           var v: V {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1418,12 +1418,12 @@ struct RegisterMacroTests {
         struct S {
           var v: V {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1510,12 +1510,12 @@ struct RegisterMacroTests {
         struct S {
           var v: V {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1602,12 +1602,12 @@ struct RegisterMacroTests {
         struct S {
           var v: V {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1694,12 +1694,12 @@ struct RegisterMacroTests {
         struct S {
           var field: Field {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1801,12 +1801,12 @@ struct RegisterMacroTests {
         struct S {
           var field: Field {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never
@@ -1907,27 +1907,27 @@ struct RegisterMacroTests {
         struct S {
           var field0: Field0 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var field1: Field1 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var field2: Field2 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
           var field3: Field3 {
             @available(*, unavailable) @export(implementation) @inline(__always) get {
-              fatalError()
+              _mmioFatalError()
             }
           }
 
           private init() {
-            fatalError()
+            _mmioFatalError()
           }
 
           private var _never: Never

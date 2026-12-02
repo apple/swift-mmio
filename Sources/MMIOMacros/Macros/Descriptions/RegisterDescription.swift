@@ -29,7 +29,7 @@ extension RegisterDescription {
     declarations.append(
       """
       private init() {
-        fatalError()
+        _mmioFatalError()
       }
       """)
     declarations.append("private var _never: Never")
