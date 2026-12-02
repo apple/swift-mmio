@@ -14,7 +14,9 @@ import SwiftSyntax
 import SwiftSyntaxBuilder
 import SwiftSyntaxMacros
 
-public struct RegisterBlockMacro {}
+public struct RegisterBlockMacro {
+  static var formatMode: FormatMode { .disabled }
+}
 
 extension RegisterBlockMacro: ParsableMacro {
   mutating func update(
@@ -132,14 +134,18 @@ extension RegisterBlockMacro: MMIOExtensionMacro {
     // Only create extension when applied to struct decls.
     guard declaration.is(StructDeclSyntax.self) else { return [] }
 
-    let registerProtocolExtension: DeclSyntax =
-      "extension \(type.trimmed): RegisterProtocol {}"
+    let registerProtocolExtension: DeclSyntax = """
+      extension \(type.trimmed): RegisterProtocol {
+      }
+      """
 
     // Register blocks are not `Sendable`, like `Register`. A macro can not
     // add `~Sendable` to the struct declaration, so mark the conformance as
     // unavailable instead.
-    let sendableExtension: DeclSyntax =
-      "@available(*, unavailable) extension \(type.trimmed): Sendable {}"
+    let sendableExtension: DeclSyntax = """
+      @available(*, unavailable) extension \(type.trimmed): Sendable {
+      }
+      """
 
     return [
       try registerProtocolExtension.requireAs(

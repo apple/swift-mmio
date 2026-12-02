@@ -186,7 +186,6 @@ struct RegisterMacroTests {
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-
           }
 
           typealias Read = ReadWrite
@@ -205,7 +204,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -246,7 +244,6 @@ struct RegisterMacroTests {
             init(_ value: Value.ReadWrite) {
               self.storage = value.storage
             }
-
           }
 
           typealias Read = ReadWrite
@@ -265,7 +262,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -361,7 +357,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -919,7 +914,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1015,7 +1009,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1111,7 +1104,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1207,7 +1199,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1406,7 +1397,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1500,7 +1490,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1594,7 +1583,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1688,7 +1676,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1782,7 +1769,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -1891,7 +1877,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 
@@ -2050,7 +2035,6 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
-
           }
         }
 

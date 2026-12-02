@@ -46,25 +46,25 @@ extension RegisterBlockMemberMacro {
     guard let array = array else {
       return [
         """
-        @export(implementation) @inline(__always) get {
-          #if FEATURE_INTERPOSABLE
-          return .init(unsafeAddress: self.unsafeAddress + (\(offset)), interposer: self.interposer)
-          #else
-          return .init(unsafeAddress: self.unsafeAddress + (\(offset)))
-          #endif
-        }
+          @export(implementation) @inline(__always) get {
+            #if FEATURE_INTERPOSABLE
+            return .init(unsafeAddress: self.unsafeAddress + (\(offset)), interposer: self.interposer)
+            #else
+            return .init(unsafeAddress: self.unsafeAddress + (\(offset)))
+            #endif
+          }
         """
       ]
     }
     return [
       """
-      @export(implementation) @inline(__always) get {
-        #if FEATURE_INTERPOSABLE
-        return .init(unsafeAddress: self.unsafeAddress + (\(offset)), stride: \(array.stride), count: \(array.count), interposer: self.interposer)
-        #else
-        return .init(unsafeAddress: self.unsafeAddress + (\(offset)), stride: \(array.stride), count: \(array.count))
-        #endif
-      }
+        @export(implementation) @inline(__always) get {
+          #if FEATURE_INTERPOSABLE
+          return .init(unsafeAddress: self.unsafeAddress + (\(offset)), stride: \(array.stride), count: \(array.count), interposer: self.interposer)
+          #else
+          return .init(unsafeAddress: self.unsafeAddress + (\(offset)), stride: \(array.stride), count: \(array.count))
+          #endif
+        }
       """
     ]
   }
@@ -76,6 +76,8 @@ let registerBlockMemberMacros: [any RegisterBlockMemberMacro.Type] = [
 ]
 
 public struct RegisterBlockScalarMemberMacro {
+  static var formatMode: FormatMode { .disabled }
+
   @Argument(label: "offset")
   var offset: Int
 }
@@ -117,6 +119,8 @@ extension RegisterBlockScalarMemberMacro: MMIOAccessorMacro {
 extension RegisterBlockScalarMemberMacro: RegisterBlockMemberMacro {}
 
 public struct RegisterBlockArrayMemberMacro {
+  static var formatMode: FormatMode { .disabled }
+
   @Argument(label: "offset")
   var offset: Int
   @Argument(label: "stride")

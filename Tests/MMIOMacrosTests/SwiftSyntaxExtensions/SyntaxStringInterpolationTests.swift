@@ -17,41 +17,54 @@ import Testing
 @testable import MMIOMacros
 
 struct SyntaxStringInterpolationTests {
-  @Test func appendInterpolationNodesIntermediateTrivia_none() {
+  @Test func appendInterpolationNodes_none() {
     let expected: DeclSyntax = "struct S {}"
     let decls: [DeclSyntax] = []
-    let actual: DeclSyntax =
-      "struct S {\(nodes: decls, intermediateTrivia: .newlines(2))}"
+    let actual: DeclSyntax = "struct S {\(nodes: decls)}"
     #expect(expected.description == actual.description)
   }
 
-  @Test func appendInterpolationNodesIntermediateTrivia_one() {
+  @Test func appendInterpolationNodes_one() {
     let expected: DeclSyntax = """
       struct S {
-      var x = 1
+        var x = 1
       }
       """
     let decls: [DeclSyntax] = ["var x = 1"]
     let actual: DeclSyntax = """
       struct S {
-      \(nodes: decls, intermediateTrivia: .newlines(2))
+        \(nodes: decls)
       }
       """
     #expect(expected.description == actual.description)
   }
 
-  @Test func appendInterpolationNodesIntermediateTrivia_many() {
+  @Test func appendInterpolationNodes_manyMultiline() {
     let expected: DeclSyntax = """
       struct S {
-      var x = 1
-
-      var y = 2
+        var x: Int {
+          1
+        }
+        var y: Int {
+          2
+        }
       }
       """
-    let decls: [DeclSyntax] = ["var x = 1", "var y = 2"]
+    let decls: [DeclSyntax] = [
+      """
+      var x: Int {
+        1
+      }
+      """,
+      """
+      var y: Int {
+        2
+      }
+      """,
+    ]
     let actual: DeclSyntax = """
       struct S {
-      \(nodes: decls, intermediateTrivia: .newlines(2))
+        \(nodes: decls)
       }
       """
     #expect(expected.description == actual.description)
