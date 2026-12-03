@@ -51,15 +51,15 @@ public protocol BitFieldProjectable {
 
 extension Never: BitFieldProjectable {
   @export(implementation) @inline(__always)
-  public static var bitWidth: Int { fatalError() }
+  public static var bitWidth: Int { _mmioFatalError() }
 
   @export(implementation) @inline(__always)
   public init<Storage>(storage: Storage)
-  where Storage: FixedWidthInteger & UnsignedInteger { fatalError() }
+  where Storage: FixedWidthInteger & UnsignedInteger { _mmioFatalError() }
 
   @export(implementation) @inline(__always)
   public func storage<Storage>(_: Storage.Type) -> Storage
-  where Storage: FixedWidthInteger & UnsignedInteger { fatalError() }
+  where Storage: FixedWidthInteger & UnsignedInteger { _mmioFatalError() }
 }
 
 extension Bool: BitFieldProjectable {

@@ -272,7 +272,7 @@ struct BitFieldMacroTests {
       expandedSource: """
         var a: Reg<T> {
           @available(*, unavailable) @export(implementation) @inline(__always) get {
-            fatalError()
+            _mmioFatalError()
           }
         }
         """,
@@ -288,7 +288,7 @@ struct BitFieldMacroTests {
       expandedSource: """
         var a: Swift.Int {
           @available(*, unavailable) @export(implementation) @inline(__always) get {
-            fatalError()
+            _mmioFatalError()
           }
         }
         """,
@@ -326,7 +326,7 @@ struct BitFieldMacroTests {
       expandedSource: """
         var a: Int {
           @available(*, unavailable) @export(implementation) @inline(__always) get {
-            fatalError()
+            _mmioFatalError()
           }
         }
         """,
@@ -388,7 +388,7 @@ struct BitFieldMacroTests {
       expandedSource: """
         var a: Int {
           @available(*, unavailable) @export(implementation) @inline(__always) get {
-            fatalError()
+            _mmioFatalError()
           }
         }
         """,

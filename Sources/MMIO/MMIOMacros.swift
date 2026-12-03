@@ -207,3 +207,11 @@ public macro WriteOnly<Value>(
 ) =
   #externalMacro(module: "MMIOMacros", type: "WriteOnlyMacro")
 where Value: BitFieldProjectable
+
+// MARK: - Macro support
+
+// A `fatalError()` that is not transparent, so each call stays a single call.
+@_documentation(visibility: internal)
+public func _mmioFatalError() -> Never {
+  fatalError()
+}
