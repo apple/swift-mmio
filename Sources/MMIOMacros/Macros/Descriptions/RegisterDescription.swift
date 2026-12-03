@@ -32,7 +32,7 @@ extension RegisterDescription {
         _mmioFatalError()
       }
       """)
-    declarations.append("private var _never: Never")
+    declarations.append("private var _never: Swift::Never")
 
     // Create bit field types for each field contained in the layout type.
     for bitField in self.bitFields {
@@ -100,7 +100,7 @@ extension RegisterDescription {
       """
       \(self.accessLevel)struct Raw: RegisterValueRaw {
         \(self.accessLevel)typealias Value = \(self.name.trimmed)
-        \(self.accessLevel)typealias Storage = UInt\(raw: self.bitWidth)
+        \(self.accessLevel)typealias Storage = Swift::UInt\(raw: self.bitWidth)
         @export(implementation) @inline(__always)
         \(self.accessLevel)var storage: Storage
         @export(implementation) @inline(__always)
@@ -139,7 +139,7 @@ extension RegisterDescription {
       struct ReadWrite: RegisterValueRead, RegisterValueWrite {
         \(self.accessLevel)typealias Value = \(self.name.trimmed)
         @export(implementation) @inline(__always)
-        \(self.accessLevel)var storage: UInt\(raw: self.bitWidth)
+        \(self.accessLevel)var storage: Swift::UInt\(raw: self.bitWidth)
         @export(implementation) @inline(__always)
         \(self.accessLevel)init(_ value: ReadWrite) {
           self.storage = value.storage
@@ -171,7 +171,7 @@ extension RegisterDescription {
       \(self.accessLevel)struct Read: RegisterValueRead {
         \(self.accessLevel)typealias Value = \(self.name.trimmed)
         @export(implementation) @inline(__always)
-        \(self.accessLevel)var storage: UInt\(raw: self.bitWidth)
+        \(self.accessLevel)var storage: Swift::UInt\(raw: self.bitWidth)
         \(nodes: [initDeclaration] + bitFieldDeclarations)
       }
       """)
@@ -200,7 +200,7 @@ extension RegisterDescription {
       \(self.accessLevel)struct Write: RegisterValueWrite {
         \(self.accessLevel)typealias Value = \(self.name.trimmed)
         @export(implementation) @inline(__always)
-        \(self.accessLevel)var storage: UInt\(raw: self.bitWidth)
+        \(self.accessLevel)var storage: Swift::UInt\(raw: self.bitWidth)
         @export(implementation) @inline(__always)
         \(self.accessLevel)init(_ value: Raw) {
           self.storage = value.storage

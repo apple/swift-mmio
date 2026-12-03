@@ -171,11 +171,11 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -195,7 +195,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -229,11 +229,11 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -253,7 +253,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -300,15 +300,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias V2 = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
+          typealias V2 = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -320,7 +320,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v1: UInt8 {
+            var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -329,7 +329,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var v2: UInt8 {
+            var v2: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
@@ -346,7 +346,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -393,15 +393,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias V2 = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
+          typealias V2 = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -413,7 +413,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v1: UInt8 {
+            var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -422,7 +422,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var v2: UInt8 {
+            var v2: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
@@ -439,7 +439,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -488,13 +488,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, UInt8, UInt16, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRange<3, 4, _MMIOBitFieldRangeEnd>>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, UInt16, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRange<3, 4, _MMIOBitFieldRangeEnd>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -506,7 +506,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v1: UInt8 {
+            var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -523,7 +523,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -572,13 +572,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, UInt8, UInt16, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRange<3, 4, _MMIOBitFieldRangeEnd>>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, UInt16, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRange<3, 4, _MMIOBitFieldRangeEnd>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -590,7 +590,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v1: UInt8 {
+            var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -607,7 +607,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -656,13 +656,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, UInt8, UInt8, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRange<2, 4, _MMIOBitFieldRangeEnd>>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, UInt8, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRange<2, 4, _MMIOBitFieldRangeEnd>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -674,7 +674,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v1: UInt8 {
+            var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -691,7 +691,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -747,15 +747,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias V2 = _MMIOBitField<Self, UInt8, Bool, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
+          typealias V2 = _MMIOBitField<Self, Swift::UInt8, Bool, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -771,7 +771,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v1: UInt8 {
+            var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -780,7 +780,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var v2: UInt8 {
+            var v2: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
@@ -793,7 +793,7 @@ struct RegisterMacroTests {
           struct Read: RegisterValueRead {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
@@ -809,7 +809,7 @@ struct RegisterMacroTests {
           struct Write: RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: Raw) {
               self.storage = value.storage
@@ -860,13 +860,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias Unbounded = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<0, 32, _MMIOBitFieldRangeEnd>>
+          typealias Unbounded = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes0
-            typealias Storage = UInt32
+            typealias Storage = Swift::UInt32
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -878,7 +878,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var unbounded: UInt32 {
+            var unbounded: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 Unbounded.extractBits(from: self.storage)
               }
@@ -895,7 +895,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = OtherRangeTypes0
             @export(implementation) @inline(__always)
-            var storage: UInt32
+            var storage: Swift::UInt32
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -942,15 +942,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias PartialThrough = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<0, 17, _MMIOBitFieldRangeEnd>>
+          typealias PartialThrough = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 17, _MMIOBitFieldRangeEnd>>
 
-          typealias PartialFrom = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<17, 32, _MMIOBitFieldRangeEnd>>
+          typealias PartialFrom = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<17, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes1
-            typealias Storage = UInt32
+            typealias Storage = Swift::UInt32
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -962,7 +962,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var partialThrough: UInt32 {
+            var partialThrough: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 PartialThrough.extractBits(from: self.storage)
               }
@@ -971,7 +971,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var partialFrom: UInt32 {
+            var partialFrom: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 PartialFrom.extractBits(from: self.storage)
               }
@@ -988,7 +988,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = OtherRangeTypes1
             @export(implementation) @inline(__always)
-            var storage: UInt32
+            var storage: Swift::UInt32
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1035,15 +1035,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias PartialUpTo = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<0, 16, _MMIOBitFieldRangeEnd>>
+          typealias PartialUpTo = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 16, _MMIOBitFieldRangeEnd>>
 
-          typealias Closed = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<16, 32, _MMIOBitFieldRangeEnd>>
+          typealias Closed = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<16, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes2
-            typealias Storage = UInt32
+            typealias Storage = Swift::UInt32
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1055,7 +1055,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var partialUpTo: UInt32 {
+            var partialUpTo: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 PartialUpTo.extractBits(from: self.storage)
               }
@@ -1064,7 +1064,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var closed: UInt32 {
+            var closed: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 Closed.extractBits(from: self.storage)
               }
@@ -1081,7 +1081,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = OtherRangeTypes2
             @export(implementation) @inline(__always)
-            var storage: UInt32
+            var storage: Swift::UInt32
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1128,15 +1128,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias Low = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias Low = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias High = _MMIOBitField<Self, UInt32, Never, _MMIOBitFieldRange<31, 32, _MMIOBitFieldRangeEnd>>
+          typealias High = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<31, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = SingleBit
-            typealias Storage = UInt32
+            typealias Storage = Swift::UInt32
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1148,7 +1148,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var low: UInt32 {
+            var low: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 Low.extractBits(from: self.storage)
               }
@@ -1157,7 +1157,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var high: UInt32 {
+            var high: Swift::UInt32 {
               @export(implementation) @inline(__always) get {
                 High.extractBits(from: self.storage)
               }
@@ -1174,7 +1174,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = SingleBit
             @export(implementation) @inline(__always)
-            var storage: UInt32
+            var storage: Swift::UInt32
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1221,15 +1221,15 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          public typealias V1 = _MMIOBitField<Self, UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          public typealias V1 = _MMIOBitField<Self, Swift::UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          public typealias V2 = _MMIOBitField<Self, UInt8, Bool, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
+          public typealias V2 = _MMIOBitField<Self, Swift::UInt8, Bool, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
 
           public struct Raw: RegisterValueRaw {
             public typealias Value = S
-            public typealias Storage = UInt8
+            public typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             public var storage: Storage
             @export(implementation) @inline(__always)
@@ -1245,7 +1245,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            public var v1: UInt8 {
+            public var v1: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V1.extractBits(from: self.storage)
               }
@@ -1254,7 +1254,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            public var v2: UInt8 {
+            public var v2: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V2.extractBits(from: self.storage)
               }
@@ -1267,7 +1267,7 @@ struct RegisterMacroTests {
           public struct Read: RegisterValueRead {
             public typealias Value = S
             @export(implementation) @inline(__always)
-            public var storage: UInt8
+            public var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             public init(_ value: Raw) {
               self.storage = value.storage
@@ -1283,7 +1283,7 @@ struct RegisterMacroTests {
           public struct Write: RegisterValueWrite {
             public typealias Value = S
             @export(implementation) @inline(__always)
-            public var storage: UInt8
+            public var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             public init(_ value: Raw) {
               self.storage = value.storage
@@ -1334,13 +1334,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<3, 8, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<3, 8, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1352,7 +1352,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v: UInt8 {
+            var v: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
@@ -1369,7 +1369,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1426,13 +1426,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<7, 8, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<7, 8, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1444,7 +1444,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v: UInt8 {
+            var v: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
@@ -1461,7 +1461,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1518,13 +1518,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1536,7 +1536,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v: UInt8 {
+            var v: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
@@ -1553,7 +1553,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1610,13 +1610,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1628,7 +1628,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var v: UInt8 {
+            var v: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 V.extractBits(from: self.storage)
               }
@@ -1645,7 +1645,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1702,13 +1702,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias Field = _MMIOBitField<Self, UInt64, Never, _MMIOBitFieldRange<0, 24, _MMIOBitFieldRange<8, 32, _MMIOBitFieldRange<16, 48, _MMIOBitFieldRange<36, 44, _MMIOBitFieldRangeEnd>>>>>
+          typealias Field = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<0, 24, _MMIOBitFieldRange<8, 32, _MMIOBitFieldRange<16, 48, _MMIOBitFieldRange<36, 44, _MMIOBitFieldRangeEnd>>>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt64
+            typealias Storage = Swift::UInt64
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1720,7 +1720,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var field: UInt64 {
+            var field: Swift::UInt64 {
               @export(implementation) @inline(__always) get {
                 Field.extractBits(from: self.storage)
               }
@@ -1737,7 +1737,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt64
+            var storage: Swift::UInt64
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1809,13 +1809,13 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias Field = _MMIOBitField<Self, UInt8, Never, _MMIOBitFieldRange<2, 3, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRangeEnd>>>
+          typealias Field = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<2, 3, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRangeEnd>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt8
+            typealias Storage = Swift::UInt8
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1827,7 +1827,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var field: UInt8 {
+            var field: Swift::UInt8 {
               @export(implementation) @inline(__always) get {
                 Field.extractBits(from: self.storage)
               }
@@ -1844,7 +1844,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt8
+            var storage: Swift::UInt8
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage
@@ -1930,19 +1930,19 @@ struct RegisterMacroTests {
             _mmioFatalError()
           }
 
-          private var _never: Never
+          private var _never: Swift::Never
 
-          typealias Field0 = _MMIOBitField<Self, UInt64, Never, _MMIOBitFieldRange<0, 10, _MMIOBitFieldRangeEnd>>
+          typealias Field0 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<0, 10, _MMIOBitFieldRangeEnd>>
 
-          typealias Field1 = _MMIOBitField<Self, UInt64, Never, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRange<8, 12, _MMIOBitFieldRangeEnd>>>
+          typealias Field1 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRange<8, 12, _MMIOBitFieldRangeEnd>>>
 
-          typealias Field2 = _MMIOBitField<Self, UInt64, Never, _MMIOBitFieldRange<10, 24, _MMIOBitFieldRangeEnd>>
+          typealias Field2 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<10, 24, _MMIOBitFieldRangeEnd>>
 
-          typealias Field3 = _MMIOBitField<Self, UInt64, Never, _MMIOBitFieldRange<23, 24, _MMIOBitFieldRangeEnd>>
+          typealias Field3 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<23, 24, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
-            typealias Storage = UInt64
+            typealias Storage = Swift::UInt64
             @export(implementation) @inline(__always)
             var storage: Storage
             @export(implementation) @inline(__always)
@@ -1954,7 +1954,7 @@ struct RegisterMacroTests {
               self.storage = value.storage
             }
             @export(implementation) @inline(__always)
-            var field0: UInt64 {
+            var field0: Swift::UInt64 {
               @export(implementation) @inline(__always) get {
                 Field0.extractBits(from: self.storage)
               }
@@ -1963,7 +1963,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var field1: UInt64 {
+            var field1: Swift::UInt64 {
               @export(implementation) @inline(__always) get {
                 Field1.extractBits(from: self.storage)
               }
@@ -1972,7 +1972,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var field2: UInt64 {
+            var field2: Swift::UInt64 {
               @export(implementation) @inline(__always) get {
                 Field2.extractBits(from: self.storage)
               }
@@ -1981,7 +1981,7 @@ struct RegisterMacroTests {
               }
             }
             @export(implementation) @inline(__always)
-            var field3: UInt64 {
+            var field3: Swift::UInt64 {
               @export(implementation) @inline(__always) get {
                 Field3.extractBits(from: self.storage)
               }
@@ -1998,7 +1998,7 @@ struct RegisterMacroTests {
           struct ReadWrite: RegisterValueRead, RegisterValueWrite {
             typealias Value = S
             @export(implementation) @inline(__always)
-            var storage: UInt64
+            var storage: Swift::UInt64
             @export(implementation) @inline(__always)
             init(_ value: ReadWrite) {
               self.storage = value.storage

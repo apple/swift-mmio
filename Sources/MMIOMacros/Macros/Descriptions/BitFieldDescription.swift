@@ -26,15 +26,16 @@ struct BitFieldDescription {
 
 extension BitFieldDescription {
   // FIXME: compute this once
-  func storageType() -> DeclReferenceExprSyntax {
-    .init(baseName: .identifier("UInt\(self.bitWidth)"))
+  func storageType() -> TypeSyntax {
+    "Swift::UInt\(raw: self.bitWidth)"
   }
 }
 
 extension BitFieldDescription {
   func declarations() -> [DeclSyntax] {
     precondition(!self.bitRanges.isEmpty)
-    let projection = self.projectedType.map { "\($0.trimmed)" } ?? "Never"
+    let projection =
+      self.projectedType.map { "\($0.trimmed)" } ?? "Swift::Never"
     let storageBits = 0...(self.bitWidth - 1)
     let bitRanges = self.bitRanges.reversed().reduce("_MMIOBitFieldRangeEnd") {
       // Clamp to the storage width; a partial range has an open bound.
