@@ -140,7 +140,7 @@ extension SVD2SwiftTests {
         }
 
         extension ExamplePeripheral.ExampleRegister {
-          struct AValues: BitFieldProjectable, RawRepresentable {
+          struct AValues: BitFieldProjectable, RawRepresentable, Sendable {
             @export(implementation) @inline(__always)
             static var bitWidth: Int { 5 }
 
@@ -213,11 +213,11 @@ extension SVD2SwiftTests {
         }
 
         extension ExamplePeripheral.ExampleRegister {
-          public struct AValues: BitFieldProjectable, RawRepresentable {
+          public struct AValues: BitFieldProjectable, RawRepresentable, Sendable {
             @export(implementation) @inline(__always)
             public static var bitWidth: Int { 5 }
 
-            public struct Pattern {
+            public struct Pattern: Sendable {
               @export(implementation) @inline(__always)
               public var rawValue: UInt8
               @export(implementation) @inline(__always)
@@ -312,11 +312,11 @@ extension SVD2SwiftTests {
         }
 
         extension ExamplePeripheral.ExampleRegister {
-          struct ExampleEnumeratedValues: BitFieldProjectable, RawRepresentable {
+          struct ExampleEnumeratedValues: BitFieldProjectable, RawRepresentable, Sendable {
             @export(implementation) @inline(__always)
             static var bitWidth: Int { 5 }
 
-            struct Pattern {
+            struct Pattern: Sendable {
               @export(implementation) @inline(__always)
               var rawValue: UInt8
               @export(implementation) @inline(__always)
