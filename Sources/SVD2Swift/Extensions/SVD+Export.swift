@@ -744,7 +744,7 @@ extension SVDEnumeration: SVDExportable {
     }
 
     let typeScope = """
-      \(options.accessLevel)struct \(context.swiftTypeName): BitFieldProjectable, RawRepresentable
+      \(options.accessLevel)struct \(context.swiftTypeName): BitFieldProjectable, RawRepresentable, Sendable
       """
     outputWriter.scope(typeScope) { outputWriter in
       outputWriter.insert(
@@ -754,7 +754,7 @@ extension SVDEnumeration: SVDExportable {
         """)
 
       if requiresPattern {
-        let patternScope = "\(options.accessLevel)struct Pattern"
+        let patternScope = "\(options.accessLevel)struct Pattern: Sendable"
         outputWriter.scope(patternScope) { outputWriter in
           outputWriter.insert(
             """
