@@ -11,17 +11,20 @@
 
 import CLLDB
 
-extension lldb.SBError: CustomStringConvertible {
-  @_documentation(visibility: internal)
-  public var description: String {
-    if self.IsValid(), let cString = unsafe lldb.GetCString(self) {
-      unsafe String(cString: cString)
-    } else {
-      ""
+extension lldb {
+  struct Error {
+    var description: String
+
+    init(_ error: lldb.SBError) {
+      if error.IsValid(), let cString = unsafe lldb.GetCString(error) {
+        self.description = unsafe String(cString: cString)
+      } else {
+        self.description = ""
+      }
     }
   }
 }
 
-extension lldb.SBError: Error {}
+extension lldb.Error: CustomStringConvertible {}
 
-extension lldb.SBError: @unchecked Sendable {}
+extension lldb.Error: Swift.Error {}

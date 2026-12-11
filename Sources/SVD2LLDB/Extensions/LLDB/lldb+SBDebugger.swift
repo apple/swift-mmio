@@ -28,10 +28,10 @@ extension lldb.SBDebugger: SVD2LLDBDebugger {
     let count = unsafe process.ReadMemory(address, &value, Int(bytes), &error)
     if count != bytes {
       error.SetError(Self.lldbEIOError, lldb.eErrorTypePOSIX)
-      throw error
+      throw lldb.Error(error)
     }
     if error.IsValid() {
-      throw error
+      throw lldb.Error(error)
     }
     return value
   }
@@ -50,10 +50,10 @@ extension lldb.SBDebugger: SVD2LLDBDebugger {
     let count = unsafe process.WriteMemory(address, &value, Int(bytes), &error)
     if count != bytes {
       error.SetError(Self.lldbEIOError, lldb.eErrorTypePOSIX)
-      throw error
+      throw lldb.Error(error)
     }
     if error.IsValid() {
-      throw error
+      throw lldb.Error(error)
     }
   }
 }
