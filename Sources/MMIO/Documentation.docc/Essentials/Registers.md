@@ -189,6 +189,17 @@ Working with raw integer values through the `.raw` property is functional but no
 
 Swift MMIO solves this with **type projections**, which map bit field values to more meaningful Swift types. You can project a bit field to any type that conforms to the ``MMIO/BitFieldProjectable`` protocol.
 
+A field without an `as:` parameter is projected as a ``MMIO/BitVector`` of the width of the field. For example, the 2-bit `deviceMode` field is a `BitVector<2>`. A bit vector has bitwise operators, but no arithmetic operators. To use its value as a number, convert it to an integer type, and say how to read the bits: `zeroExtending` reads them as an unsigned value, and `signExtending` reads them as a signed value:
+
+```swift
+control.modify { value in
+    print("Device mode: \(UInt8(zeroExtending: value.deviceMode))")
+    value.deviceMode = 0b11
+}
+```
+
+If you assign a value that does not fit in the field, such as `0b100` to a 2-bit field, Swift traps with a runtime error.
+
 Let's start with a simple example, projecting our 1-bit fields to `Bool`. By adding `as: Bool.self` to our single-bit fields, you can work with them using Swift's native `Bool` type instead of raw integers:
 
 ```swift
@@ -238,7 +249,7 @@ control.write { value in
 }
 ```
 
-Swift MMIO provides built-in support for projecting bit fields to `Bool` and fixed-width integer types like `UInt8`, `Int16`, and so on. For more complex bit fields, you can define custom types that conform to ``MMIO/BitFieldProjectable``. For detailed instructions on creating custom projections, see <doc:Custom-BitFieldProjectable>.
+Swift MMIO provides built-in support for projecting bit fields to `Bool`, ``MMIO/BitVector``, and fixed-width integer types like `UInt8`, `Int16`, and so on. For more complex bit fields, you can define custom types that conform to ``MMIO/BitFieldProjectable``. For detailed instructions on creating custom projections, see <doc:Custom-BitFieldProjectable>.
 
 For multi-bit fields like our `deviceMode`, use a custom enum that gives meaningful names to the different possible values. For example, you can define a `DeviceMode` enum for a 2-bit mode field:
 

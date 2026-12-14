@@ -36,7 +36,7 @@ struct TimerControl {
 
 The `bits` parameter gives the position of each field. A single bit index, such as `0`, is a one-bit field. A range, such as `1..<4`, is a field of more than one bit.
 
-The `as: Bool.self` parameter projects the `enable` field as a `Bool`, so you can use `true` and `false` in place of `1` and `0`. The `prescaler` field has no projection, so you access it as an integer through the `raw` property.
+The `as: Bool.self` parameter projects the `enable` field as a `Bool`, so you can use `true` and `false` in place of `1` and `0`. The `prescaler` field has no `as:` parameter, so it is projected as a ``MMIO/BitVector`` of 3 bits. To use its value as a number, convert it to an integer type, for example `UInt8(zeroExtending: value.prescaler)`.
 
 The macros generate the field types, such as `ENABLE` and `PRESCALER`, so you don't define them yourself.
 
@@ -71,7 +71,7 @@ Use ``MMIO/Register/read()`` to read the register from hardware once. Then use t
 ```swift
 let value = timer.control.read()
 if value.enable {
-    print("Timer is running with prescaler \(value.raw.prescaler)")
+    print("Timer is running with prescaler \(UInt8(zeroExtending: value.prescaler))")
 }
 ```
 
@@ -82,7 +82,7 @@ Use `write` to set the full register. The closure starts from a value with all b
 ```swift
 timer.control.write { value in
     value.enable = true
-    value.raw.prescaler = 2
+    value.prescaler = 2
 }
 ```
 
@@ -92,7 +92,7 @@ Use `modify` to change some fields and keep the values of the other fields. The 
 
 ```swift
 timer.control.modify { value in
-    value.raw.prescaler = 5
+    value.prescaler = 5
 }
 ```
 

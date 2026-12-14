@@ -302,9 +302,9 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias V1 = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V1 = _MMIOBitField<Self, Swift::UInt8, BitVector<1>, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias V2 = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
+          typealias V2 = _MMIOBitField<Self, Swift::UInt8, BitVector<1>, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -355,6 +355,15 @@ struct RegisterMacroTests {
             init(_ value: Raw) {
               self.storage = value.storage
             }
+            @export(implementation) @inline(__always)
+            var v1: BitVector<1> {
+              @export(implementation) @inline(__always) get {
+                V1.extract(from: self.storage)
+              }
+              @export(implementation) @inline(__always) set {
+                V1.insert(newValue, into: &self.storage)
+              }
+            }
           }
         }
 
@@ -397,7 +406,7 @@ struct RegisterMacroTests {
 
           typealias V1 = _MMIOBitField<Self, Swift::UInt8, Bool, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias V2 = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
+          typealias V2 = _MMIOBitField<Self, Swift::UInt8, BitVector<1>, _MMIOBitFieldRange<1, 2, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -862,7 +871,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias Unbounded = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 32, _MMIOBitFieldRangeEnd>>
+          typealias Unbounded = _MMIOBitField<Self, Swift::UInt32, BitVector<32>, _MMIOBitFieldRange<0, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes0
@@ -944,9 +953,9 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias PartialThrough = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 17, _MMIOBitFieldRangeEnd>>
+          typealias PartialThrough = _MMIOBitField<Self, Swift::UInt32, BitVector<17>, _MMIOBitFieldRange<0, 17, _MMIOBitFieldRangeEnd>>
 
-          typealias PartialFrom = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<17, 32, _MMIOBitFieldRangeEnd>>
+          typealias PartialFrom = _MMIOBitField<Self, Swift::UInt32, BitVector<15>, _MMIOBitFieldRange<17, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes1
@@ -1037,9 +1046,9 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias PartialUpTo = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 16, _MMIOBitFieldRangeEnd>>
+          typealias PartialUpTo = _MMIOBitField<Self, Swift::UInt32, BitVector<16>, _MMIOBitFieldRange<0, 16, _MMIOBitFieldRangeEnd>>
 
-          typealias Closed = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<16, 32, _MMIOBitFieldRangeEnd>>
+          typealias Closed = _MMIOBitField<Self, Swift::UInt32, BitVector<16>, _MMIOBitFieldRange<16, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = OtherRangeTypes2
@@ -1130,9 +1139,9 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias Low = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias Low = _MMIOBitField<Self, Swift::UInt32, BitVector<1>, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
-          typealias High = _MMIOBitField<Self, Swift::UInt32, Swift::Never, _MMIOBitFieldRange<31, 32, _MMIOBitFieldRangeEnd>>
+          typealias High = _MMIOBitField<Self, Swift::UInt32, BitVector<1>, _MMIOBitFieldRange<31, 32, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = SingleBit
@@ -1336,7 +1345,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<3, 8, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, BitVector<5>, _MMIOBitFieldRange<3, 8, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -1428,7 +1437,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<7, 8, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, BitVector<1>, _MMIOBitFieldRange<7, 8, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -1520,7 +1529,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, BitVector<1>, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -1612,7 +1621,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias V = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
+          typealias V = _MMIOBitField<Self, Swift::UInt8, BitVector<1>, _MMIOBitFieldRange<0, 1, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -1704,7 +1713,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias Field = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<0, 24, _MMIOBitFieldRange<8, 32, _MMIOBitFieldRange<16, 48, _MMIOBitFieldRange<36, 44, _MMIOBitFieldRangeEnd>>>>>
+          typealias Field = _MMIOBitField<Self, Swift::UInt64, BitVector<88>, _MMIOBitFieldRange<0, 24, _MMIOBitFieldRange<8, 32, _MMIOBitFieldRange<16, 48, _MMIOBitFieldRange<36, 44, _MMIOBitFieldRangeEnd>>>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -1811,7 +1820,7 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias Field = _MMIOBitField<Self, Swift::UInt8, Swift::Never, _MMIOBitFieldRange<2, 3, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRangeEnd>>>
+          typealias Field = _MMIOBitField<Self, Swift::UInt8, BitVector<5>, _MMIOBitFieldRange<2, 3, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRangeEnd>>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
@@ -1932,13 +1941,13 @@ struct RegisterMacroTests {
 
           private var _never: Swift::Never
 
-          typealias Field0 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<0, 10, _MMIOBitFieldRangeEnd>>
+          typealias Field0 = _MMIOBitField<Self, Swift::UInt64, BitVector<10>, _MMIOBitFieldRange<0, 10, _MMIOBitFieldRangeEnd>>
 
-          typealias Field1 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRange<8, 12, _MMIOBitFieldRangeEnd>>>
+          typealias Field1 = _MMIOBitField<Self, Swift::UInt64, BitVector<8>, _MMIOBitFieldRange<0, 4, _MMIOBitFieldRange<8, 12, _MMIOBitFieldRangeEnd>>>
 
-          typealias Field2 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<10, 24, _MMIOBitFieldRangeEnd>>
+          typealias Field2 = _MMIOBitField<Self, Swift::UInt64, BitVector<14>, _MMIOBitFieldRange<10, 24, _MMIOBitFieldRangeEnd>>
 
-          typealias Field3 = _MMIOBitField<Self, Swift::UInt64, Swift::Never, _MMIOBitFieldRange<23, 24, _MMIOBitFieldRangeEnd>>
+          typealias Field3 = _MMIOBitField<Self, Swift::UInt64, BitVector<1>, _MMIOBitFieldRange<23, 24, _MMIOBitFieldRangeEnd>>
 
           struct Raw: RegisterValueRaw {
             typealias Value = S
